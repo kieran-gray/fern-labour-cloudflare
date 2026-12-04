@@ -2,6 +2,7 @@ import { Icon } from '@tabler/icons-react';
 import { Box } from '@mantine/core';
 import { BottomNavigation } from './BottomNavigation';
 import { Header } from './Header/Header';
+import { ShutdownBanner } from './ShutdownBanner/ShutdownBanner';
 
 export interface NavItem {
   id: string;
@@ -73,6 +74,7 @@ export const AppShell = ({
           paddingTop: 'calc(env(safe-area-inset-top, 0px) + var(--header-overlay-height, 84px))',
         }}
       >
+        <ShutdownBanner signedOut={preAuth} />
         {children}
       </Box>
       <Box component="footer" style={{ position: 'relative', zIndex: 140 }}>

@@ -1,0 +1,19 @@
+// Final deploy for app.fernlabour.com: replaces the app with the closed page.
+// Deploy on shutdown day with: npx wrangler deploy -c shutdown/wrangler.jsonc
+// (run from apps/labour/web). See shutdown/README.md.
+{
+  "$schema": "../../../../node_modules/wrangler/config-schema.json",
+  // Same Worker as ../wrangler.jsonc, so this replaces the live app in place.
+  "name": "fern-labour-app",
+  "compatibility_date": "2025-12-31",
+  "assets": {
+    "directory": "./site",
+    // Every old link (/history, /s/..., /completed/...) gets the closed page.
+    "not_found_handling": "single-page-application"
+  },
+  "workers_dev": false,
+  "route": {
+    "pattern": "app.fernlabour.com",
+    "custom_domain": true
+  }
+}

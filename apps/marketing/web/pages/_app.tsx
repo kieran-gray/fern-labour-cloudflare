@@ -5,6 +5,7 @@ import type { AppProps } from 'next/app';
 import { Poppins, Quicksand } from 'next/font/google';
 import Head from 'next/head';
 import { MantineProvider } from '@mantine/core';
+import { ShutdownBanner } from '../components/ShutdownBanner/ShutdownBanner';
 import { theme } from '../theme';
 
 const poppins = Poppins({
@@ -41,6 +42,7 @@ export default function App({ Component, pageProps }: AppProps) {
         <link rel="manifest" href="/favicon/site.webmanifest" />
       </Head>
       <main className={`${poppins}, ${quicksand}`}>
+        <ShutdownBanner />
         <Component {...pageProps} />
       </main>
     </MantineProvider>

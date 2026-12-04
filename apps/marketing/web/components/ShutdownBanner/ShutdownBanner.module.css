@@ -1,0 +1,30 @@
+.banner {
+  background-color: var(--mantine-color-pink-0);
+  border-bottom: 1px solid var(--mantine-color-pink-1);
+  color: var(--mantine-color-gray-9);
+}
+
+.inner {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--mantine-spacing-xs);
+  max-width: 1050px;
+  margin: 0 auto;
+  padding: 10px 15px;
+}
+
+.icon {
+  flex-shrink: 0;
+  margin-top: 1px;
+  color: var(--mantine-color-pink-7);
+}
+
+.text {
+  line-height: 1.45;
+}
+
+.link {
+  font-weight: 600;
+  color: var(--mantine-color-pink-8);
+  text-decoration: underline;
+}

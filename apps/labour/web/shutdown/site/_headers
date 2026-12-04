@@ -1,0 +1,10 @@
+/*
+  Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Content-Security-Policy: default-src 'self'; base-uri 'none'; frame-ancestors 'none'; object-src 'none'; form-action 'none'; img-src 'self'; style-src 'unsafe-inline'; script-src 'self'; connect-src 'none'; worker-src 'self'
+
+# Browsers must always fetch the newest worker, or installed copies keep the old app.
+/sw.js
+  Cache-Control: no-cache, no-store, must-revalidate

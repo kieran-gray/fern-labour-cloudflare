@@ -5,6 +5,7 @@ import { useClerk, useUser } from '@clerk/clerk-react';
 import {
   IconArrowLeft,
   IconChevronRight,
+  IconDownload,
   IconHistory,
   IconHome,
   IconLogout,
@@ -75,6 +76,10 @@ export const HeaderMenu = memo(() => {
     navigate(appRoutes.birthPlanAuth);
   }, [navigate]);
 
+  const handleNavigateYourData = useCallback(() => {
+    navigate(appRoutes.yourData);
+  }, [navigate]);
+
   const handleOpenProfile = useCallback(() => {
     openUserProfile();
   }, [openUserProfile]);
@@ -101,9 +106,14 @@ export const HeaderMenu = memo(() => {
         <div className={classes.sectionLabel}>Navigate</div>
         <div className={classes.sectionItems}>
           {mode === AppMode.Birth &&
-            ([appRoutes.history, appRoutes.contact, appRoutes.birthPlanAuth] as string[]).includes(
-              pathname
-            ) && (
+            (
+              [
+                appRoutes.history,
+                appRoutes.contact,
+                appRoutes.birthPlanAuth,
+                appRoutes.yourData,
+              ] as string[]
+            ).includes(pathname) && (
               <Button
                 key="back"
                 onClick={handleNavigateHome}
@@ -153,6 +163,19 @@ export const HeaderMenu = memo(() => {
               variant="transparent"
             >
               Birth plan
+            </Button>
+          )}
+          {pathname !== appRoutes.yourData && (
+            <Button
+              key="your-data"
+              onClick={handleNavigateYourData}
+              className={classes.mainLink}
+              leftSection={<IconDownload size={16} stroke={1.5} />}
+              size="md"
+              w="100%"
+              variant="transparent"
+            >
+              Download your data
             </Button>
           )}
         </div>

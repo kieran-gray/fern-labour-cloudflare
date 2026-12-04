@@ -7,7 +7,7 @@
     "nodejs_compat"
   ],
   "build": {
-    "command": "cargo install -q worker-build && worker-build --release"
+    "command": "cargo install -q worker-build --version '=0.8.1' && worker-build --release"
   },
   "dev": {
     "ip": "0.0.0.0",
