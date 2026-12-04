@@ -14,7 +14,7 @@
     "test": "vitest",
     "test:unit": "cargo test",
     "build": "wrangler build --env dev",
-    "build:dev": "cargo install -q worker-build && worker-build",
+    "build:dev": "cargo install -q worker-build --version '=0.8.1' && worker-build",
     "build:release": "cargo build --release --target wasm32-unknown-unknown",
     "migrate": "wrangler d1 migrations apply fern-labour-contact-us --local --env dev",
     "lint": "cargo clippy --target wasm32-unknown-unknown -- -D warnings",
