@@ -6,6 +6,7 @@ import {
   Home,
   Baby,
   Users,
+  Mail,
 } from "lucide-react";
 
 export interface NavigationItem {
@@ -44,6 +45,12 @@ export const navigationItems: NavigationItem[] = [
     name: "Subscriptions",
     href: "/subscriptions",
     icon: Users,
+    current: false,
+  },
+  {
+    name: "Mother Emails",
+    href: "/mother-emails",
+    icon: Mail,
     current: false,
   },
   {

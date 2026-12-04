@@ -1,5 +1,6 @@
 use anyhow::{Context, Result, anyhow};
 use fern_labour_event_sourcing_rs::{DecodedCursor, SyncRepositoryTrait};
+use serde::Deserialize;
 use uuid::Uuid;
 use worker::SqlStorage;
 
@@ -65,6 +66,31 @@ impl SqlLabourUpdateRepository {
             .context("Failed to fetch labour_updates")?;
 
         rows.into_iter().map(|row| row.into_read_model()).collect()
+    }
+
+    /// Counts updates written by a person, excluding application generated ones
+    /// (e.g. the automatic notes and announcements posted on phase changes).
+    pub fn count_user_posted(&self) -> Result<i64> {
+        #[derive(Deserialize)]
+        struct CountResult {
+            count: i64,
+        }
+
+        let results = self
+            .sql
+            .exec(
+                "SELECT COUNT(*) as count FROM labour_updates
+                 WHERE application_generated NOT IN ('true', '1')",
+                None,
+            )
+            .context("Failed to execute labour_updates count query")?
+            .to_array::<CountResult>()
+            .context("Failed to fetch labour_updates count")?;
+
+        match results.as_slice() {
+            [count_result] => Ok(count_result.count),
+            _ => Err(anyhow!("No labour_updates count result found")),
+        }
     }
 }
 

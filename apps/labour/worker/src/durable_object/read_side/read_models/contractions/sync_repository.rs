@@ -1,5 +1,6 @@
 use anyhow::{Context, Result, anyhow};
 use fern_labour_event_sourcing_rs::{DecodedCursor, SyncRepositoryTrait};
+use serde::Deserialize;
 use uuid::Uuid;
 use worker::SqlStorage;
 
@@ -65,6 +66,25 @@ impl SqlContractionRepository {
             .context("Failed to fetch contractions")?;
 
         rows.into_iter().map(|row| row.into_read_model()).collect()
+    }
+
+    pub fn count(&self) -> Result<i64> {
+        #[derive(Deserialize)]
+        struct CountResult {
+            count: i64,
+        }
+
+        let results = self
+            .sql
+            .exec("SELECT COUNT(*) as count FROM contractions", None)
+            .context("Failed to execute contractions count query")?
+            .to_array::<CountResult>()
+            .context("Failed to fetch contractions count")?;
+
+        match results.as_slice() {
+            [count_result] => Ok(count_result.count),
+            _ => Err(anyhow!("No contractions count result found")),
+        }
     }
 }
 

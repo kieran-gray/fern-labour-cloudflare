@@ -16,6 +16,7 @@ serde.workspace = true
 serde_json.workspace = true
 uuid.workspace = true
 async-trait.workspace = true
+futures.workspace = true
 chrono.workspace = true
 anyhow.workspace = true
 wasm-bindgen = "0.2.108"

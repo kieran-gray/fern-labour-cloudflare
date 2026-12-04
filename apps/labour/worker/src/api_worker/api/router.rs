@@ -5,6 +5,7 @@ use crate::api_worker::api::middleware::admin_auth;
 use crate::api_worker::api::middleware::authenticated;
 use crate::api_worker::api::middleware::create_options_handler;
 use crate::api_worker::api::middleware::websocket_authenticated;
+use crate::api_worker::api::routes::admin::get_labours_activity;
 use crate::api_worker::api::routes::checkout::handle_create_checkout_session;
 use crate::api_worker::api::routes::checkout::handle_stripe_webhook;
 use crate::api_worker::api::routes::commands::handle_command;
@@ -67,6 +68,10 @@ pub fn create_router(app_state: AppState) -> Router<'static, AppState> {
             admin_auth(get_labours, req, ctx)
         })
         .options("/api/v1/admin/labours", create_options_handler)
+        .get_async("/api/v1/admin/labours/activity", |req, ctx| {
+            admin_auth(get_labours_activity, req, ctx)
+        })
+        .options("/api/v1/admin/labours/activity", create_options_handler)
         .get_async("/api/v1/admin/subscriptions", |req, ctx| {
             admin_auth(get_subscriptions, req, ctx)
         })

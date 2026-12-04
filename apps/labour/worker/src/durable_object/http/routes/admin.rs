@@ -1,9 +1,13 @@
 use fern_labour_labour_shared::ApiCommand;
 use fern_labour_workers_shared::User;
+use serde::{Deserialize, Serialize};
 use tracing::{error, info};
 use worker::{Request, Response};
 
-use crate::durable_object::http::router::RequestContext;
+use crate::durable_object::{
+    exceptions::AppError,
+    http::{ApiResult, router::RequestContext},
+};
 
 pub async fn handle_admin_command(
     mut req: Request,
@@ -39,4 +43,33 @@ pub async fn handle_admin_command(
         .handle(admin_command)
         .await
         .map_err(|err| worker::Error::RustError(err.to_string()))
+}
+
+#[derive(Debug, Serialize, Deserialize)]
+pub struct LabourActivity {
+    pub contraction_count: i64,
+    pub labour_update_count: i64,
+}
+
+pub async fn get_labour_activity(
+    _req: Request,
+    ctx: RequestContext<'_>,
+    user: User,
+) -> worker::Result<Response> {
+    info!(auth_user_id = %user.user_id, "Processing labour activity query");
+
+    let read_model = ctx.data.read_model();
+    let result = read_model
+        .contraction_repository
+        .count()
+        .and_then(|contraction_count| {
+            let labour_update_count = read_model.labour_update_repository.count_user_posted()?;
+            Ok(LabourActivity {
+                contraction_count,
+                labour_update_count,
+            })
+        })
+        .map_err(|err| AppError::Internal(format!("Failed to count labour activity: {err}")));
+
+    Ok(ApiResult::from_json_result(result).into_response())
 }

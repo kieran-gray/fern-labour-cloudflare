@@ -506,6 +506,7 @@ dependencies = [
  "fern-labour-labour-shared",
  "fern-labour-notifications-shared",
  "fern-labour-workers-shared",
+ "futures",
  "getrandom 0.3.4",
  "hex",
  "hmac",

@@ -82,6 +82,20 @@ export default defineWorkersConfig(async () => {
                     contents: `
                       export default {
                         async fetch(request) {
+                          const url = new URL(request.url);
+                          if (request.method === "POST" && url.pathname === "/api/v1/users") {
+                            const { user_ids } = await request.json();
+                            return Response.json({
+                              users: user_ids.map((user_id) => ({
+                                user_id,
+                                email: user_id + "@example.com",
+                                phone_number: null,
+                                first_name: null,
+                                last_name: null,
+                                name: null,
+                              })),
+                            });
+                          }
                           return Response.json({ success: true });
                         }
                       }

@@ -83,6 +83,10 @@ pub struct ClerkApiClient {
 }
 
 impl ClerkApiClient {
+    /// Clerk's list users endpoint returns 10 users unless `limit` is set,
+    /// so we pass it explicitly and keep each request well under the URL length limit.
+    const GET_USERS_BATCH_SIZE: usize = 100;
+
     pub fn create(clerk_secret_key: String) -> Self {
         Self {
             clerk_secret_key,
@@ -133,8 +137,20 @@ impl ClerkApiClient {
     }
 
     pub async fn get_users(&self, user_ids: Vec<String>) -> Result<Vec<User>> {
-        let params: Vec<(&str, &str)> =
-            user_ids.iter().map(|id| ("user_id", id.as_str())).collect();
+        let mut users = Vec::with_capacity(user_ids.len());
+        for chunk in user_ids.chunks(Self::GET_USERS_BATCH_SIZE) {
+            users.extend(self.get_users_batch(chunk).await?);
+        }
+        Ok(users)
+    }
+
+    async fn get_users_batch(&self, user_ids: &[String]) -> Result<Vec<User>> {
+        let limit = user_ids.len().to_string();
+        let params: Vec<(&str, &str)> = user_ids
+            .iter()
+            .map(|id| ("user_id", id.as_str()))
+            .chain(std::iter::once(("limit", limit.as_str())))
+            .collect();
         let url = Url::parse_with_params(&self.clerk_base_url, &params)
             .map_err(|e| anyhow!("Failed to parse url: {e}"))?;
 

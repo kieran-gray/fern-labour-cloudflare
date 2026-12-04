@@ -4,7 +4,7 @@ use crate::durable_object::{
     http::{
         middleware::with_auth_context,
         routes::{
-            admin::handle_admin_command,
+            admin::{get_labour_activity, handle_admin_command},
             checkout::handle_create_checkout_session,
             command::handle_command,
             events::handle_events_query,
@@ -37,6 +37,7 @@ pub async fn route_request(req: Request, services: &LabourCircleServices) -> Res
             with_auth_context(handle_create_checkout_session, req, ctx).await
         }
         (Method::Post, "/admin/command") => with_auth_context(handle_admin_command, req, ctx).await,
+        (Method::Get, "/admin/activity") => with_auth_context(get_labour_activity, req, ctx).await,
         (Method::Get, "/labour/events") => with_auth_context(handle_events_query, req, ctx).await,
         (Method::Post, "/labour/domain") => {
             with_auth_context(handle_labour_domain_command, req, ctx).await

@@ -8,6 +8,7 @@ import CommandCenter from "./views/CommandCenter";
 import ContactUsMessages from "./views/ContactUsMessages";
 import LaboursList from "./views/LaboursList";
 import SubscriptionsList from "./views/SubscriptionsList";
+import MotherEmails from "./views/MotherEmails";
 
 function App() {
   const { user, isLoading, error, logout } = useCloudflareAccess();
@@ -45,6 +46,10 @@ function App() {
           <Route
             path="/subscriptions"
             element={<SubscriptionsList user={user} onLogout={logout} />}
+          />
+          <Route
+            path="/mother-emails"
+            element={<MotherEmails user={user} onLogout={logout} />}
           />
           <Route
             path="/command-center"

@@ -1,7 +1,10 @@
 use anyhow::{Context, Result};
 use fern_labour_workers_shared::{
     ConfigTrait,
-    clients::{AuthServiceClient, DurableObjectCQRSClient, FetcherAuthServiceClient},
+    clients::{
+        AuthServiceClient, DurableObjectCQRSClient, FetcherAuthServiceClient,
+        worker_clients::user::{FetcherUserServiceClient, UserServiceClient},
+    },
 };
 use worker::Env;
 
@@ -16,6 +19,7 @@ use crate::{
 pub struct AppState {
     pub config: Config,
     pub auth_service: Box<dyn AuthServiceClient>,
+    pub user_service: Box<dyn UserServiceClient>,
     pub do_client: DurableObjectCQRSClient,
     pub labour_status_repository: Box<dyn LabourStatusRepositoryTrait>,
     pub subscription_status_repository: Box<dyn SubscriptionStatusRepositoryTrait>,
@@ -40,6 +44,16 @@ impl AppState {
         )))
     }
 
+    fn create_user_service(env: &Env) -> Result<Box<dyn UserServiceClient>> {
+        let user_service_fetcher = env
+            .service("USER_SERVICE_API")
+            .context("Missing binding USER_SERVICE_API")?;
+
+        Ok(Box::new(FetcherUserServiceClient::create(
+            user_service_fetcher,
+        )))
+    }
+
     fn create_labour_status_repository(env: &Env) -> Result<Box<dyn LabourStatusRepositoryTrait>> {
         let binding = "READ_MODEL_DB";
         let db = env
@@ -61,6 +75,7 @@ impl AppState {
     pub fn from_env(env: &Env) -> Result<Self> {
         let config = Config::from_env(env)?;
         let auth_service = Self::create_auth_service(env)?;
+        let user_service = Self::create_user_service(env)?;
 
         let do_client = Self::create_do_client(env)?;
 
@@ -70,6 +85,7 @@ impl AppState {
         Ok(Self {
             config,
             auth_service,
+            user_service,
             do_client,
             labour_status_repository,
             subscription_status_repository,
