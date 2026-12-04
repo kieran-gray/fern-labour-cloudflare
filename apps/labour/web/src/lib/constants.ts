@@ -8,6 +8,7 @@ export const appRoutes = {
   onboarding: '/get-started',
   birthPlan: '/birth-plan',
   birthPlanAuth: '/my/birth-plan',
+  yourData: '/your-data',
 } as const;
 
 export const EMAIL_REGEX = /^[\w-+.]+@([\w-]+.)+[\w-]{2,4}$/;

@@ -1,27 +1,17 @@
 import type {
   ContractionReadModel,
-  Cursor,
   LabourServiceClient,
   LabourUpdateReadModel,
   PaginatedResponse,
 } from '@base/clients/labour_service';
 import { useWebSocket } from '@base/contexts/WebsocketContext';
+import { decodeCursor } from '@base/lib/cursor';
 import { useAuth } from '@clerk/clerk-react';
 import { InfiniteData, useInfiniteQuery, useQueryClient } from '@tanstack/react-query';
 import { queryKeys } from './queryKeys';
 
 const DEFAULT_PAGE_SIZE = 20;
 const POLLING_INTERVAL_WHEN_DISCONNECTED = 30_000;
-
-function decodeCursor(cursorString: string): Cursor {
-  try {
-    const decoded = atob(cursorString);
-    const [updatedAt, id] = decoded.split('|');
-    return { id, updated_at: updatedAt };
-  } catch {
-    throw new Error('Invalid cursor format');
-  }
-}
 
 function getNextPageCursor<T>(lastPage: PaginatedResponse<T> | undefined): string | undefined {
   if (!lastPage?.has_more) {

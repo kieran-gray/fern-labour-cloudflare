@@ -7,6 +7,7 @@ import { HomePage } from './pages/Home/Page';
 import { LabourHistoryPage } from './pages/LabourHistory/Page';
 import { NotFoundPage } from './pages/NotFound/Page';
 import { SubscribePage } from './pages/Subscribe/Page';
+import { YourDataPage } from './pages/YourData/Page';
 
 export function Router() {
   return (
@@ -19,6 +20,7 @@ export function Router() {
         <Route path={appRoutes.contact} element={<ContactPage />} />
         <Route path={appRoutes.subscribe} element={<SubscribePage />} />
         <Route path={appRoutes.completed} element={<CompletedLabourPage />} />
+        <Route path={appRoutes.yourData} element={<YourDataPage />} />
       </Route>
     </Routes>
   );
